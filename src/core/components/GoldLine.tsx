@@ -116,19 +116,28 @@ const GoldLine = () => {
     // Images shift it by a fraction of a pixel when they load, which needs no rebuild.
     let width = 0
     let height = 0
-    const observer = new ResizeObserver(([{ contentRect }]) => {
-      if (Math.abs(contentRect.width - width) < 2 && Math.abs(contentRect.height - height) < 2) return
-      width = contentRect.width
-      height = contentRect.height
+    let timer = 0
+    const rebuild = () => {
       build()
       // "true" waits for scrolling to end: a refresh would cancel a smooth scroll.
       ScrollTrigger.refresh(true)
+    }
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      if (Math.abs(contentRect.width - width) < 2 && Math.abs(contentRect.height - height) < 2) return
+      const isFirst = width === 0
+      width = contentRect.width
+      height = contentRect.height
+      clearTimeout(timer)
+      // Building is slow, so an opening answer or a window being resized is waited out.
+      if (isFirst) rebuild()
+      else timer = window.setTimeout(rebuild, 120)
     })
     observer.observe(root)
     const trigger = ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onUpdate: () => { update() } })
 
     return () => {
       observer.disconnect()
+      clearTimeout(timer)
       trigger.kill()
     }
   })

@@ -1,10 +1,37 @@
 import { type ReactNode, type SubmitEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
+import Icon, { type IconName } from 'src/core/components/Icon'
 import { business, isDemo } from 'src/data/business'
 import { serviceGroups } from 'src/data/services'
 import { formatMessage, getInvalidFields, getToday, getWhatsAppUrl, isServiceId, readBooking, type RequiredField, TIMES } from 'src/modules/home/booking/booking'
 import DemoDialog from 'src/modules/home/booking/DemoDialog'
+
+const ICONS: Record<RequiredField | 'comment', IconName> = {
+  name: 'person',
+  phone: 'phone',
+  service: 'sparkle',
+  date: 'calendar',
+  time: 'clock',
+  comment: 'comment'
+}
+
+interface FieldBoxProps {
+  name: keyof typeof ICONS
+  children: ReactNode
+}
+
+const FieldBox = ({ name, children }: FieldBoxProps) => (
+  <div className='field-box'>
+    <Icon name={ICONS[name]} className='field-icon left-3.5' />
+    {children}
+    {(name === 'service' || name === 'time') && (
+      <svg viewBox='0 0 20 20' fill='none' aria-hidden='true' strokeWidth='2' className='field-icon right-3.5'>
+        <path d='M4 7L10 13L16 7' />
+      </svg>
+    )}
+  </div>
+)
 
 interface FieldProps {
   name: RequiredField
@@ -18,7 +45,7 @@ const Field = ({ name, isInvalid, children }: FieldProps) => {
   return (
     <div>
       <label htmlFor={`booking-${name}`} className='mb-1.5 block font-semibold'>{t(`booking.${name}`)}</label>
-      {children}
+      <FieldBox name={name}>{children}</FieldBox>
       {isInvalid && <p id={`booking-${name}-error`} className='mt-1.5 text-danger'>{t(`booking.errors.${name}`)}</p>}
     </div>
   )
@@ -71,10 +98,10 @@ const BookingForm = () => {
     <>
       <form ref={formRef} noValidate onSubmit={onSubmit} className='grid gap-5 sm:grid-cols-2'>
         <Field name='name' isInvalid={invalid.includes('name')}>
-          <input {...getProps('name')} type='text' autoComplete='name' maxLength={80} />
+          <input {...getProps('name')} type='text' autoComplete='name' maxLength={80} placeholder={t('booking.placeholders.name')} />
         </Field>
         <Field name='phone' isInvalid={invalid.includes('phone')}>
-          <input {...getProps('phone')} type='tel' autoComplete='tel' maxLength={24} />
+          <input {...getProps('phone')} type='tel' autoComplete='tel' maxLength={24} placeholder='5XX XX XX XX' />
         </Field>
         <div className='sm:col-span-2'>
           <Field name='service' isInvalid={invalid.includes('service')}>
@@ -101,7 +128,9 @@ const BookingForm = () => {
         </Field>
         <div className='sm:col-span-2'>
           <label htmlFor='booking-comment' className='mb-1.5 block font-semibold'>{t('booking.comment')}</label>
-          <textarea id='booking-comment' name='comment' rows={3} maxLength={500} className='field' />
+          <FieldBox name='comment'>
+            <textarea id='booking-comment' name='comment' rows={3} maxLength={500} placeholder={t('booking.placeholders.comment')} className='field' />
+          </FieldBox>
         </div>
         <button type='submit' className='btn btn-solid sm:col-span-2 sm:justify-self-start'>{t('booking.submit')}</button>
       </form>

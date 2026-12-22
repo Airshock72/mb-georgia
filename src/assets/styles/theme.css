@@ -115,15 +115,79 @@
 @utility field {
   width: 100%;
   min-height: 3rem;
-  padding: 0.625rem 0.875rem;
+  padding: 0.625rem 0.875rem 0.625rem 2.875rem;
   border: 1px solid var(--color-field-border);
   border-radius: 0.375rem;
   background: var(--color-field);
   color: var(--color-ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  &:focus {
+    border-color: var(--color-accent);
+    outline: 1px solid var(--color-accent);
+    outline-offset: 0;
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-line) 25%, transparent);
+  }
 
   &[aria-invalid='true'] {
     border-color: var(--color-danger);
   }
+
+  /* Nothing chosen yet: reads like a placeholder. */
+  &:is(select, [type='date']):invalid {
+    color: var(--color-muted);
+  }
+
+  &:is(select) {
+    appearance: none;
+    padding-right: 2.75rem;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  & :is(option, optgroup) {
+    background: var(--color-field);
+    color: var(--color-ink);
+  }
+
+  /* The same arrow as the selects. */
+  &::-webkit-calendar-picker-indicator {
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    background: var(--color-accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 7L10 13L16 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: none;
+    opacity: 1;
+    cursor: pointer;
+  }
+}
+
+@utility field-box {
+  position: relative;
+
+  &:has([aria-invalid='true']) .field-icon {
+    stroke: var(--color-danger);
+  }
+}
+
+@utility field-icon {
+  position: absolute;
+  top: 0.875rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke: var(--color-accent);
+  pointer-events: none;
+  transition: stroke 0.2s;
 }
 
 @layer base {

@@ -82,6 +82,39 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .demo-pulse {
+    animation: demo-pulse 1.8s ease-out infinite;
+  }
+}
+
+@keyframes demo-pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--color-line);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 0.75rem transparent;
+  }
+}
+
+/* Older browsers without ::details-content open the answer at once. */
+.accordion::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+
+  /* The reduced motion rule below does not reach this pseudo-element. */
+  @media (prefers-reduced-motion: no-preference) {
+    transition: grid-template-rows 0.35s ease, opacity 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+}
+
+.accordion[open]::details-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

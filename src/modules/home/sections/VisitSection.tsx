@@ -1,6 +1,14 @@
 import { useTranslation } from 'react-i18next'
+import Icon from 'src/core/components/Icon'
 import { business } from 'src/data/business'
 import { useLocale } from 'src/hooks/useLocale'
+
+const CONTACTS = [
+  { icon: 'mobile', label: business.phone.label, href: business.phone.href },
+  { icon: 'phone', label: business.landline.label, href: business.landline.href },
+  { icon: 'mail', label: business.email, href: `mailto:${business.email}` },
+  { icon: 'facebook', label: 'Facebook', href: business.facebookUrl }
+] as const
 
 const VisitSection = () => {
   const { t } = useTranslation()
@@ -23,19 +31,31 @@ const VisitSection = () => {
               <a href={business.directionsUrl} target='_blank' rel='noreferrer' className='btn btn-solid mt-4'>{t('common.directions')}</a>
             </div>
           </div>
-          <div className='pl-9'>
+          <div className='relative pl-9'>
+            <Icon name='clock' className='absolute top-1 -left-0.5 size-6 stroke-line' />
             <h3 className='text-group'>{t('visit.hours')}</h3>
             <p className='mt-2 tabular-nums'>
               {t('visit.everyDay')}, {opens}–{closes}
             </p>
           </div>
-          <div className='pl-9'>
+          <div className='relative pl-9'>
+            <Icon name='comment' className='absolute top-1 -left-0.5 size-6 stroke-line' />
             <h3 className='text-group'>{t('visit.contact')}</h3>
-            <ul className='mt-1'>
-              <li><a href={business.phone.href} className='link inline-flex min-h-11 items-center'>{business.phone.label}</a></li>
-              <li><a href={business.landline.href} className='link inline-flex min-h-11 items-center'>{business.landline.label}</a></li>
-              <li><a href={`mailto:${business.email}`} className='link inline-flex min-h-11 items-center'>{business.email}</a></li>
-              <li><a href={business.facebookUrl} target='_blank' rel='noreferrer' className='link inline-flex min-h-11 items-center'>Facebook</a></li>
+            <ul className='mt-3 space-y-2'>
+              {CONTACTS.map(({ icon, label, href }) => (
+                <li key={icon}>
+                  <a
+                    href={href}
+                    {...(icon === 'facebook' && { target: '_blank', rel: 'noreferrer' })}
+                    className='group inline-flex min-h-11 items-center gap-3 underline-offset-4 hover:underline'
+                  >
+                    <span className='grid size-11 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:bg-line'>
+                      <Icon name={icon} className='size-5 stroke-accent transition-colors group-hover:stroke-[#1d1520]' />
+                    </span>
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

@@ -24,14 +24,16 @@ const LaserSection = () => {
           <p className='mt-5 max-w-[56ch] text-lead text-on-iron-muted'>{t('laser.text')}</p>
           <div className='mt-8 border-t border-iron-soft'>
             {QUESTIONS.map(({ question, answer }) => (
-              <details key={question} name='laser-questions' className='group border-b border-iron-soft'>
+              <details key={question} name='laser-questions' className='accordion group border-b border-iron-soft'>
                 <summary className='flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden'>
                   {t(question)}
-                  <svg viewBox='0 0 20 20' fill='none' aria-hidden='true' strokeWidth='2' className='size-5 shrink-0 stroke-line transition-transform group-open:rotate-180'>
+                  <svg viewBox='0 0 20 20' fill='none' aria-hidden='true' strokeWidth='2' className='size-5 shrink-0 stroke-line transition-transform duration-350 group-open:rotate-180'>
                     <path d='M4 7L10 13L16 7' />
                   </svg>
                 </summary>
-                <p className='max-w-[60ch] pb-5 text-on-iron-muted'>{t(answer)}</p>
+                <div className='min-h-0 overflow-hidden'>
+                  <p className='max-w-[60ch] pb-5 text-on-iron-muted'>{t(answer)}</p>
+                </div>
               </details>
             ))}
           </div>

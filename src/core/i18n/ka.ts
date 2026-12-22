@@ -114,6 +114,10 @@ export const ka = {
     time: 'სასურველი დრო',
     chooseTime: 'აირჩიეთ დრო',
     comment: 'კომენტარი (არასავალდებულო)',
+    placeholders: {
+      name: 'მაგ. ნინო',
+      comment: 'მაგ. სასურველი სპეციალისტი ან შეკითხვა'
+    },
     submit: 'გაგრძელება WhatsApp-ში',
     fallback: 'WhatsApp არ გაიხსნა?',
     openWhatsApp: 'გახსენით ბმულით',

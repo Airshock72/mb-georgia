@@ -120,6 +120,10 @@ export const en: Dictionary = {
     time: 'Preferred time',
     chooseTime: 'Choose a time',
     comment: 'Comment (optional)',
+    placeholders: {
+      name: 'e.g. Nino',
+      comment: 'e.g. a preferred specialist or a question'
+    },
     submit: 'Continue in WhatsApp',
     fallback: 'WhatsApp did not open?',
     openWhatsApp: 'Open it with this link',
