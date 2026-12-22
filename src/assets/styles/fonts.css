@@ -1,0 +1,30 @@
+/* FiraGO is subset to Georgian and Western Latin. */
+@font-face {
+  font-family: FiraGO;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/firago-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: FiraGO;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/firago-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Serif Georgian';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/noto-serif-georgian-georgian.woff2') format('woff2-variations');
+  unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F;
+}
+
+@font-face {
+  font-family: 'Noto Serif Georgian';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/noto-serif-georgian-latin.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}

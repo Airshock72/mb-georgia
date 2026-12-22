@@ -1,0 +1,61 @@
+/* The emblem draws itself without waiting for JavaScript. */
+.emblem-draw .emblem-stroke {
+  stroke-dasharray: 1;
+  animation: draw 1.1s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+.emblem-draw .emblem-leaf {
+  animation-delay: 0.85s;
+  animation-duration: 0.5s;
+}
+
+.emblem-draw .emblem-letters {
+  animation: appear 0.6s 0.5s backwards;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.demo-dialog {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.3s, transform 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+
+  &::backdrop {
+    background: #120c14b3;
+  }
+
+  &[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
