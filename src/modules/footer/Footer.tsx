@@ -7,7 +7,7 @@ const Footer = () => {
   const { locale } = useLocale()
 
   return (
-    <footer className='on-iron bg-iron py-12 text-on-iron'>
+    <footer className='on-iron bg-iron pt-12 pb-24 lg:pb-12 text-on-iron'>
       <div className='container-page grid gap-8 md:grid-cols-[1fr_1.2fr]'>
         <div>
           <p className='font-serif text-group'>{business.name[locale]}</p>

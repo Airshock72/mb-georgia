@@ -20,6 +20,7 @@ export const en: Dictionary = {
     call: 'Call',
     directions: 'Get directions',
     close: 'Close',
+    backToTop: 'Back to top',
     from: 'from {{price}} ₾',
     fromPerArea: 'from {{price}} ₾ per area',
     samplePrices: 'Prices are samples for this demo only. They are not the salon’s real prices.',

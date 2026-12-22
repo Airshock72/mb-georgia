@@ -28,6 +28,30 @@
   }
 }
 
+.scissors-left,
+.scissors-right {
+  transform-origin: 12px 10.3px;
+}
+
+.scissors:hover,
+.scissors:active,
+.scissors:focus-visible {
+  .scissors-left {
+    animation: snip 0.45s ease-in-out 2;
+  }
+
+  .scissors-right {
+    animation: snip 0.45s ease-in-out 2 reverse;
+    --snip: -20deg;
+  }
+}
+
+@keyframes snip {
+  50% {
+    transform: rotate(var(--snip, 20deg));
+  }
+}
+
 .demo-dialog {
   opacity: 0;
   transform: translateY(1.5rem);

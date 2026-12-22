@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import BackToTop from 'src/core/components/BackToTop'
 import Footer from 'src/modules/footer/Footer'
 import Header from 'src/modules/header/Header'
 import MobileActions from 'src/modules/header/MobileActions'
@@ -17,6 +18,7 @@ const PublicLayout = ({ children }: { children: ReactNode }) => {
         {children}
       </main>
       <Footer />
+      <BackToTop />
       <MobileActions />
     </>
   )
