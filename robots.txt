@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://airshock72.github.io/mb-georgia/sitemap.xml
