@@ -41,11 +41,13 @@ npm run dev
 | `npm run typecheck` | TypeScript |
 | `npm run build` | Production build in `dist/`, with every page pre-rendered |
 | `npm run preview` | Serves the production build |
+| `npm run deploy` | Checks, builds and publishes to GitHub Pages |
 
 ## Folders
 
 ```text
 build/prerender.ts     writes the static HTML, sitemap.xml and robots.txt
+build/deploy.ts        publishes dist/ to the gh-pages branch
 public/                photos, icons, social image
 src/
 ├── assets/            fonts and styles (theme.css holds the design tokens)
@@ -72,6 +74,8 @@ Replace the sample prices, then set `SITE_STATUS` to `'live'` in `src/data/busin
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which lints, type-checks, builds and publishes to GitHub Pages. In the repository settings, **Pages → Source** must be **GitHub Actions**.
+`npm run deploy` checks and builds the site, then commits `dist/` to the `gh-pages` branch, which GitHub Pages serves. Commit and push `main` separately.
+
+In the repository settings, **Pages → Source** must be **Deploy from a branch**, with `gh-pages` and `/ (root)`.
 
 For a custom domain, change `base` in `vite.config.ts` to `/` and `SITE_ORIGIN` in `src/data/business.ts`.
