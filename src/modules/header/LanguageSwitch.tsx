@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import { localizePath, prefersReducedMotion } from 'src/core/helpers'
 import { gsap, motion } from 'src/core/motion'
+import { wipe } from 'src/core/motion/wipe'
 import type { Locale } from 'src/core/types'
 import { useLocale } from 'src/hooks/useLocale'
 
@@ -11,17 +12,11 @@ const LOOPS: Record<Locale, string> = {
   en: 'M86 34C80 34 76 39 66 39C46 39 46 5 66 5C86 5 86 39 66 39C56 39 50 34 42 34'
 }
 
-interface Anchor {
-  element: Element
-  top: number
-}
-
 /** The section at the top of the screen, so the same one stays there when text lengths change. */
-const getAnchor = (): Anchor | null => {
-  const sections = Array.from(document.querySelectorAll('main section'))
-  const element = sections.findLast((section) => section.getBoundingClientRect().top < window.innerHeight / 3)
-  return element ? { element, top: element.getBoundingClientRect().top } : null
-}
+const getAnchor = (): Element | undefined =>
+  Array.from(document.querySelectorAll('main section')).findLast(
+    (section) => section.getBoundingClientRect().top < window.innerHeight / 3
+  )
 
 const LanguageSwitch = () => {
   const { t } = useTranslation()
@@ -29,42 +24,32 @@ const LanguageSwitch = () => {
   const { search } = useLocation()
   const navigate = useNavigate()
   const loopRef = useRef<SVGPathElement>(null)
-  const anchorRef = useRef<Anchor | null>(null)
+  const onChanged = useRef<(() => void) | null>(null)
   const [hasSwitched, setHasSwitched] = useState(false)
   const other: Locale = locale === 'ka' ? 'en' : 'ka'
 
-  // useTranslation swaps the text one render after the locale changes, so measure on the next frame.
   useEffect(() => {
-    const anchor = anchorRef.current
-    if (!anchor) return
-    anchorRef.current = null
-    const frame = requestAnimationFrame(() => {
-      window.scrollBy({ top: anchor.element.getBoundingClientRect().top - anchor.top, behavior: 'instant' })
-    })
-    return () => {
-      cancelAnimationFrame(frame)
-    }
-  }, [locale])
+    onChanged.current?.()
+    onChanged.current = null
+  }, [locale, t])
 
-  const switchLanguage = () => {
-    const change = () => {
-      anchorRef.current = getAnchor()
+  const change = async () => {
+    const anchor = getAnchor()
+    const top = anchor?.getBoundingClientRect().top ?? 0
+    await new Promise<void>((resolve) => {
+      onChanged.current = resolve
       setHasSwitched(true)
       void navigate(localizePath(page, other) + search, { replace: true, preventScrollReset: true })
-    }
-    if (prefersReducedMotion()) {
-      change()
-      return
-    }
+    })
+    if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' })
+  }
 
-    const text = '#main, footer, #site-nav'
-    gsap
-      .timeline()
-      .to(loopRef.current, { strokeDashoffset: -1, duration: motion.fast, ease: 'power2.in' }, 0)
-      .to(text, { opacity: 0, duration: motion.fast }, 0)
-      .add(change)
-      .fromTo(loopRef.current, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: motion.normal, ease: 'power2.out' }, '+=0.03')
-      .to(text, { opacity: 1, duration: motion.normal, clearProps: 'opacity' }, '<')
+  const switchLanguage = () => {
+    // A second click while the language is changing would wait for a change that never comes.
+    if (onChanged.current) return
+    void wipe(other === 'en' ? 'right' : 'left', change)
+    if (prefersReducedMotion()) return
+    gsap.fromTo(loopRef.current, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: motion.slow, delay: 0.5, ease: 'power2.out' })
   }
 
   return (

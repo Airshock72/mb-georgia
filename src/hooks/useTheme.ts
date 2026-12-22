@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
+import { wipe } from 'src/core/motion/wipe'
 import { getTheme, setTheme, subscribeToTheme, type Theme } from 'src/core/theme'
 
 export const useTheme = () => {
@@ -7,7 +9,11 @@ export const useTheme = () => {
   return {
     theme,
     toggleTheme: () => {
-      setTheme(theme === 'dark' ? 'light' : 'dark')
+      void wipe('down', () => {
+        flushSync(() => {
+          setTheme(getTheme() === 'dark' ? 'light' : 'dark')
+        })
+      })
     }
   }
 }
